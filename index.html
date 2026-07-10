@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Click The Circle</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#1f2937;
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+}
+
+h3{
+    color:gold;
+    margin:10px 0;
+}
+
+#score,#highScore{
+    font-size:22px;
+    margin:10px;
+}
+
+button{
+    padding:10px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:8px;
+    background:#00c853;
+    color:white;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#009624;
+}
+
+#playArea{
+    width:90%;
+    max-width:700px;
+    height:400px;
+    background:white;
+    margin:20px auto;
+    position:relative;
+    border-radius:12px;
+    overflow:hidden;
+}
+
+.circle{
+    position:absolute;
+    border-radius:50%;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎯 Click The Circle</h1>
+<h3>Made with ❤️ by Mohit Verma</h3>
+
+<div id="score">Score: 0</div>
+<div id="highScore">Max Score: 0</div>
+
+<button onclick="startGame()">Start Game</button>
+
+<div id="playArea"></div>
+
+<script>
+
+let score = 0;
+let highScore = Number(localStorage.getItem("highScore")) || 0;
+
+const scoreElement = document.getElementById("score");
+const highScoreElement = document.getElementById("highScore");
+const playArea = document.getElementById("playArea");
+
+highScoreElement.textContent = "Max Score: " + highScore;
+
+function randomColor(){
+    const colors=[
+        "red","blue","green","orange",
+        "purple","pink","cyan","yellow"
+    ];
+    return colors[Math.floor(Math.random()*colors.length)];
+}
+
+function createCircle(){
+
+    playArea.innerHTML="";
+
+    const circle=document.createElement("div");
+    circle.className="circle";
+
+    const size=Math.floor(Math.random()*40)+40;
+
+    circle.style.width=size+"px";
+    circle.style.height=size+"px";
+    circle.style.background=randomColor();
+
+    const x=Math.random()*(playArea.clientWidth-size);
+    const y=Math.random()*(playArea.clientHeight-size);
+
+    circle.style.left=x+"px";
+    circle.style.top=y+"px";
+
+    circle.onclick=function(){
+
+        score++;
+        scoreElement.textContent="Score: "+score;
+
+        if(score>highScore){
+            highScore=score;
+            localStorage.setItem("highScore",highScore);
+            highScoreElement.textContent="Max Score: "+highScore;
+        }
+
+        createCircle();
+    };
+
+    playArea.appendChild(circle);
+}
+
+function startGame(){
+    score=0;
+    scoreElement.textContent="Score: 0";
+    createCircle();
+}
+
+</script>
+
+</body>
+</html>
